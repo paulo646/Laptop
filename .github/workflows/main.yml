@@ -1,0 +1,35 @@
+name: Nova VM Windows (Otimizada e Segura)
+
+on:
+  # O workflow será iniciado manualmente
+  workflow_dispatch:
+
+jobs:
+  execucao_segura:
+    name: Iniciar Ambiente de Teste (Max. 1 Hora)
+    # Define o sistema operacional
+    runs-on: windows-latest
+    
+    # Tempo limite de 60 minutos (1 hora)
+    timeout-minutes: 60 
+
+    steps:
+      - name: Mensagem de Inicio
+        run: |
+          Write-Host "Iniciando a VM de Teste no Windows..."
+          Write-Host "Esta máquina será encerrada em 60 minutos."
+
+      - name: Executar Script de Setup
+        run: |
+          # Aqui você pode colar o código para instalar o AnyDesk ou outro software
+          # (EXEMPLO: Baixar e rodar seu Downloads.bat ou start.bat)
+          
+      - name: Manter Sessão Ativa
+        run: |
+          # Configura para manter a máquina em execução por 1 hora (3600 segundos)
+          Start-Sleep -Seconds 3600 
+
+      - name: Encerramento e Limpeza
+        if: always()
+        run: |
+          Write-Host "Tempo limite atingido. Encerrando o ambiente."
